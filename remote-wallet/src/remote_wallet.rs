@@ -196,7 +196,7 @@ impl RemoteWalletManager {
             return Err(errors[0].clone());
         }
 
-        Ok(num_curr_devices - num_prev_devices)
+        Ok(num_curr_devices.saturating_sub(num_prev_devices))
     }
 
     #[cfg(not(feature = "hidapi"))]
